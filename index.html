@@ -4,26 +4,27 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GEARS. — G.O.U.L. Programming Language (v1.0.1)</title>
-  <meta name="description" content="G.O.U.L. (GEARS. Operational & Universal Language) v1.0.1 — linguagem compilada AOT x86-64, 100% self-hosted, sem Garbage Collector, com Alib integrado e determinismo SHA-256." />
-  <meta name="keywords" content="G.O.U.L., GOUL, linguagem de programacao, compilador x86-64, self-hosted, AOT, GEARS Corporation, Alib, .gu" />
+  <title>GEARS. — G.O.U.L. Programming Language (v1.2.0)</title>
+  <meta name="description" content="G.O.U.L. (GEARS. Operational & Universal Language) v1.2.0 — linguagem compilada AOT x86-64, 100% self-hosted, sem Garbage Collector, com 8 pacotes Alib integrados, 25/25 testes e determinismo SHA-256." />
+  <meta name="keywords" content="G.O.U.L., GOUL, linguagem de programacao, compilador x86-64, self-hosted, AOT, GEARS Corporation, Alib, .gu, Linux ELF64, Win64" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://gearsbr.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="G.O.U.L. v1.0.1 — GEARS. Operational & Universal Language" />
-  <meta property="og:description" content="Linguagem compilada AOT x86-64, 100% self-hosted, zero GC, binário unificado goul.exe e biblioteca Alib integrada." />
+  <meta property="og:title" content="G.O.U.L. v1.2.0 — GEARS. Operational & Universal Language" />
+  <meta property="og:description" content="Linguagem compilada AOT x86-64, 100% self-hosted, zero GC, binário unificado e 8 pacotes Alib integrados." />
   <meta property="og:url" content="https://gearsbr.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="G.O.U.L. v1.0.1 — GEARS." />
-  <meta name="twitter:description" content="Linguagem compilada AOT x86-64, self-hosted, zero GC, com Alib integrado." />
+  <meta name="twitter:title" content="G.O.U.L. v1.2.0 — GEARS." />
+  <meta name="twitter:description" content="Linguagem compilada AOT x86-64, self-hosted, zero GC, com 8 pacotes Alib integrados." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "G.O.U.L. (GEARS. Operational & Universal Language)",
-    "operatingSystem": "Windows x86-64",
+    "operatingSystem": "Windows x86-64, Linux x86-64",
     "applicationCategory": "DeveloperApplication",
-    "softwareVersion": "1.0.0",
+    "softwareVersion": "1.2.0",
+    "license": "https://opensource.org/licenses/MIT",
     "url": "https://gearsbr.github.io/",
     "downloadUrl": "https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe",
     "author": { "@type": "Organization", "name": "GEARS. Corporation" },
@@ -33,7 +34,7 @@
   <style>
     /* GEARS. Aerospace / Glass Cockpit Brand System:
        1. Fuselage White (#FFFFFF) + Brushed Aluminum (#F2F5F9) + Cockpit Dark (#0B0D12) + HUD Cyan/Blue (#007AFF / #00C8FF)
-       2. Rounded Trapezoids (SVG gooey corner-rounding filter -> smooth curved corners, zero sharp points)
+       2. Rounded Trapezoids (SVG gooey corner-rounding filter -> smooth curved corners, zero pills/dots)
        3. Concentric Corners (Outer = Inner + Padding) + Flight Stencil Section Codes (01 // ... 05 //)
        4. Minimalist Flight Telemetry Bar
     */
@@ -61,7 +62,7 @@
     }
     .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px 80px; }
 
-    /* 4. Minimalist Flight Telemetry Strip */
+    /* Minimalist Flight Telemetry Strip */
     .telemetry-bar {
       background: var(--ink-black);
       color: #C9D6E8;
@@ -75,9 +76,10 @@
       max-width: 1020px; margin: 0 auto; padding: 7px 20px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .tel-dot {
-      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    .tel-mark {
+      display: inline-block; width: 10px; height: 7px;
       background: var(--gears-cyan); margin-right: 6px; vertical-align: middle;
+      clip-path: polygon(2px 0%, calc(100% - 2px) 0%, 100% 100%, 0% 100%);
       box-shadow: 0 0 8px var(--gears-cyan);
     }
     .tel-hi { color: var(--gears-cyan); font-weight: 700; }
@@ -99,7 +101,7 @@
     .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 13.5px; font-weight: 600; }
     .nav-links a:hover { color: var(--gears-blue); }
 
-    /* 2. Rounded Trapezoid System (curved corners via SVG filter #round-trap) */
+    /* Rounded Trapezoid System */
     .trap-wrap { display: inline-block; filter: url(#round-trap); }
     .trap-badge {
       display: inline-block;
@@ -123,7 +125,7 @@
     }
     .trap-nav:hover { background: var(--gears-blue); }
 
-    /* 1. Concentric Fuselage Panels + Registration Crosses (+) */
+    /* Concentric Fuselage Panels + Registration Crosses (+) */
     section { margin-top: 32px; }
     .shell {
       position: relative;
@@ -140,7 +142,6 @@
       padding: 34px 30px;
       border: 1px solid rgba(11, 13, 18, 0.06);
     }
-    /* Subtle aerospace panel alignment marks (+) */
     .inner::before, .inner::after {
       content: "+";
       position: absolute;
@@ -152,7 +153,7 @@
     .inner::before { top: 10px; right: 14px; }
     .inner::after { bottom: 8px; left: 14px; }
 
-    /* 3. Flight Stencil Section Headers */
+    /* Flight Stencil Section Headers */
     .stencil {
       display: flex; align-items: center; gap: 10px;
       font-family: var(--mono);
@@ -284,7 +285,7 @@
   </style>
 </head>
 <body>
-  <!-- SVG Filter for Smooth Curved Trapezoid Corners (no sharp points) -->
+  <!-- SVG Filter for Smooth Curved Trapezoid Corners -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <filter id="round-trap">
@@ -295,11 +296,11 @@
     </defs>
   </svg>
 
-  <!-- 4. Minimalist Flight Telemetry Bar -->
+  <!-- Minimalist Flight Telemetry Bar -->
   <div class="telemetry-bar">
     <div class="telemetry-inner">
-      <span><span class="tel-dot"></span>SYS: <span class="tel-hi">G.O.U.L. v1.0.1</span></span>
-      <span>TARGET: WIN64-X64 &bull; ALIB: 5 MODS &bull; CHECKS: <span class="tel-hi">11/11 PASS</span></span>
+      <span><span class="tel-mark"></span>SYS: <span class="tel-hi">G.O.U.L. v1.2.0</span> &bull; MIT</span>
+      <span>TARGET: WIN64-X64 (LINUX64 IN PROGRESS) &bull; ALIB: 8 MODS &bull; CHECKS: <span class="tel-hi">25/25 PASS</span></span>
     </div>
   </div>
 
@@ -312,7 +313,7 @@
         <a href="#fundacao">Fundação</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#apoie-pix">Apoie com PIX</a>
-        <span class="trap-wrap"><a class="trap-nav" style="background:linear-gradient(135deg,#007AFF 0%,#00C8FF 100%);" href="https://gearsbr.github.io/goul/">G.O.U.L.</a></span>
+        <span class="trap-wrap"><a class="trap-nav" style="background:linear-gradient(135deg,#007AFF 0%,#00C8FF 100%);" href="/goul/">G.O.U.L.</a></span>
         <span class="trap-wrap"><a class="trap-nav" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">GitHub &nearr;</a></span>
       </div>
     </nav>
@@ -324,24 +325,28 @@
       <div class="shell shell--blue">
         <div class="inner">
           <div class="stencil">01 // VISÃO GERAL</div>
-          <span class="trap-wrap"><span class="trap-badge">G.O.U.L. v1.0.1 &bull; ALIB INTEGRADO</span></span>
+          <span class="trap-wrap"><span class="trap-badge">G.O.U.L. v1.2.0 &bull; CODE. BUILT FROM ZERO.</span></span>
           <h1>G.O.U.L.</h1>
           <p>
-            <strong>GEARS. Operational &amp; Universal Language</strong> — linguagem de programação compilada (AOT), estaticamente tipada, 100% autossuficiente (<em>self-hosted</em>) e sem Garbage Collector para Windows x86-64. Extensão oficial <code>.gu</code>, binário unificado <code>goul.exe</code> (REPL + runner + compilador), biblioteca padrão <code>std/goul_std.gu</code> e pacotes <code>Alib</code> integrados.
+            <strong>GEARS. Operational &amp; Universal Language</strong> — linguagem de programação compilada (AOT), estaticamente tipada, 100% autossuficiente (<em>self-hosted</em>) e sem Garbage Collector para x86-64. Extensão oficial <code>.gu</code>, binário unificado <code>goul.exe</code> (82 KB: REPL + runner + compilador), biblioteca padrão <code>std/goul_std.gu</code> e <strong>8 módulos públicos <code>Alib</code></strong> (<code>math</code>, <code>str</code>, <code>io</code>, <code>rand</code>, <code>time</code>, <code>term</code>, <code>log</code>, <code>mem</code>).
           </p>
           <div class="btns">
             <span class="trap-wrap"><a class="btn-trap btn-blue" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Baixar Instalador (goul_install.exe)</a></span>
-            <span class="trap-wrap"><a class="btn-trap btn-black" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.1_win64.zip">Pacote ZIP (Win64)</a></span>
-            <span class="trap-wrap"><a class="btn-trap btn-light" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">Repositório GitHub</a></span>
+            <span class="trap-wrap"><a class="btn-trap btn-black" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.2.0_win64.zip">Pacote ZIP (v1.2.0 Win64)</a></span>
+            <span class="trap-wrap"><a class="btn-trap btn-light" href="https://github.com/gearsbr/G.O.U.L/blob/main/SPEC.md" target="_blank" rel="noopener">Especificação (SPEC.md)</a></span>
           </div>
           <div class="code-shell">
             <div class="code-hdr"><span>MAIN.GU // AVIONICS DEV HUD</span><span>SHA-256 DETERMINISTIC</span></div>
-            <pre><code><span class="cm">// G.O.U.L. v1.0.1 — Compilação nativa x86-64 com Alib integrado</span>
+            <pre><code><span class="cm">// G.O.U.L. v1.2.0 — Compilação nativa x86-64 com Alib integrado</span>
 <span class="kw">import</span> goul_std;
 <span class="kw">Alib import</span> math;
 
 <span class="kw">fn</span> main() -&gt; i64 {
-    <span class="kw">return</span> math_clamp(math_lerp(10, 50, 80), 0, 100); <span class="cm">// 42</span>
+    <span class="kw">let</span> root: i64 = math_isqrt(1764); <span class="cm">// 42</span>
+    <span class="kw">if</span> root &gt; 0 &amp;&amp; !0 {
+        <span class="kw">return</span> math_clamp(root, 0, 100);
+    }
+    <span class="kw">return</span> -1;
 }</code></pre>
           </div>
         </div>
@@ -358,15 +363,15 @@
           <div class="grid">
             <div class="card-shell"><div class="card">
               <h3>Zero Dependências</h3>
-              <p>Não depende de LLVM, GCC, Clang, MSVC, C ou Python. O compilador <code>stage1.gu</code> compila a si mesmo com determinismo bit-a-bit (<code>SHA-256</code>).</p>
+              <p>Não depende de LLVM, GCC, Clang, MSVC, C ou Python. O compilador <code>stage1.gu</code> compila a si mesmo com determinismo bit-a-bit (<code>stage2 == stage3</code> via <code>SHA-256</code>).</p>
             </div></div>
             <div class="card-shell"><div class="card">
               <h3>Memória Determinística</h3>
-              <p>Zero Garbage Collector. Stack frames dinâmicos alinhados a 16 bytes, escopo léxico por bloco e alocadores Arena/Heap em <code>std/goul_std.gu</code>.</p>
+              <p>Zero Garbage Collector. Stack frames dinâmicos alinhados a 16 bytes, escopo léxico por bloco, operadores lógicos com short-circuit (<code>&amp;&amp;</code> / <code>||</code>) e alocadores Arena/Heap em <code>std/goul_std.gu</code>.</p>
             </div></div>
             <div class="card-shell"><div class="card">
-              <h3>Binário Unificado</h3>
-              <p>Um único <code>goul.exe</code> abre o terminal interativo <code>&gt;&gt;&gt;</code>, executa arquivos <code>.gu</code> diretamente ou compila executáveis nativos standalone.</p>
+              <h3>Binário Unificado + 8 Alibs</h3>
+              <p>Um único executável de 82 KB abre o REPL <code>&gt;&gt;&gt;</code>, roda <code>.gu</code> diretamente ou compila executáveis standalone com <code>Alib</code> (<code>math</code>, <code>str</code>, <code>io</code>, <code>rand</code>, <code>time</code>, <code>term</code>, <code>log</code>, <code>mem</code>).</p>
             </div></div>
           </div>
         </div>
@@ -380,13 +385,10 @@
           <div class="stencil">03 // FUNDAÇÃO</div>
           <h2>GEARS. Corporation</h2>
           <p>
-            O projeto <strong>G.O.U.L.</strong> é mantido pela <strong>GEARS. Corporation</strong> (<em>Global Engineering &amp; Advanced Robotic Systems</em>), fundada por <strong>Gabriel Rossi Pereira</strong>.
-          </p>
-          <p>
-            Nossa missão é manter uma base de software aberto, auditável e determinística — do bootstrap em x86-64 puro (<code>stage0</code>) ao compilador auto-hospedado (<code>stage1.gu</code>) e à suíte <code>Alib</code>, com especificação congelada (<code>SPEC_v1.0.md</code>) e CI contínuo no GitHub Actions.
+            O projeto <strong>G.O.U.L.</strong> é mantido sob licença <strong>MIT</strong> pela <strong>GEARS. Corporation</strong> (<em>Global Engineering &amp; Advanced Robotic Systems</em>), fundada por <strong>Gabriel Rossi Pereira</strong>.
           </p>
           <p style="margin-bottom:0;">
-            <strong>Assinatura Digital &amp; Verificação:</strong> Free code signing provided by <a href="https://signpath.io/" target="_blank" rel="noopener" style="color:var(--gears-blue);font-weight:700;">SignPath.io</a>, certificate by <a href="https://signpath.org/" target="_blank" rel="noopener" style="color:var(--gears-blue);font-weight:700;">SignPath Foundation</a>.
+            Nossa missão é manter uma base de software aberto, auditável e determinística — do bootstrap em x86-64 puro (<code>stage0</code>) ao compilador auto-hospedado (<code>stage1.gu</code>) e à biblioteca modular <code>Alib</code>, com especificação oficial (<a href="https://github.com/gearsbr/G.O.U.L/blob/main/SPEC.md" target="_blank" rel="noopener" style="color:var(--gears-blue);font-weight:700;">SPEC.md</a>), instalador verificado por SHA-256 e 25 testes automatizados em CI.
           </p>
         </div>
       </div>
@@ -400,19 +402,19 @@
           <h2>Plano de Voo</h2>
           <ul class="rm-list">
             <li class="rm-item">
-              <span><strong>v1.0.1 — Release Oficial Win64</strong> (<code>.gu</code>, REPL, erros <code>arquivo:linha:coluna</code>, <code>import</code> com deduplicação, <code>std</code>, <code>Alib</code> integrado, 11 testes + CI)</span>
+              <span><strong>v1.2.0 — Release Oficial Win64</strong> (<code>.gu</code>, REPL, unários <code>-</code>/<code>!</code>, short-circuit <code>&amp;&amp;</code>/<code>||</code>, ABI até 10 params, escapes <code>\n\r\t\0</code>, 8 pacotes <code>Alib</code>, instalador SHA-256, 25/25 testes)</span>
               <span class="trap-wrap"><span class="trap-tag tag-done">CONCLUÍDO</span></span>
             </li>
             <li class="rm-item">
-              <span><strong>Verificação SignPath.io / SignPath Foundation</strong> (assinatura digital open-source automatizada no GitHub Actions)</span>
-              <span class="trap-wrap"><span class="trap-tag tag-verify">ROADMAP (v1.1+)</span></span>
+              <span><strong>v1.3 — Linux x86-64 Nativo (Zero Dependências)</strong> (<code>--target=linux64</code> ELF64 com <code>syscall</code> direto, <code>stage0</code> Linux puro e CI Ubuntu)</span>
+              <span class="trap-wrap"><span class="trap-tag tag-verify">EM ANDAMENTO</span></span>
             </li>
             <li class="rm-item">
-              <span><strong>v1.1 — Multi-Target Estável</strong> (estabilização de <code>--target=linux64</code> ELF64 e <code>--target=atom-os</code>)</span>
-              <span class="trap-wrap"><span class="trap-tag tag-next">PLANEJADO</span></span>
+              <span><strong>Assinatura Digital Open-Source</strong> (reaplicação SignPath Foundation + submissão Microsoft WDSI conforme adoção da comunidade)</span>
+              <span class="trap-wrap"><span class="trap-tag tag-next">ROADMAP</span></span>
             </li>
             <li class="rm-item">
-              <span><strong>v1.2 — Unidades Físicas Estáticas</strong> (verificação dimensional em compilação: <code>mm</code>, <code>sec</code>, <code>deg_c</code>, <code>vec3&lt;T&gt;</code>)</span>
+              <span><strong>v2.0 — Unidades Físicas Estáticas &amp; Bare-Metal</strong> (<code>mm</code>, <code>sec</code>, <code>deg_c</code>, <code>vec3&lt;T&gt;</code>, <code>--target=atom-os</code> / UEFI)</span>
               <span class="trap-wrap"><span class="trap-tag tag-next">PLANEJADO</span></span>
             </li>
           </ul>
@@ -427,7 +429,7 @@
           <div class="stencil">05 // APOIE COM PIX</div>
           <h2>Financie o Desenvolvimento Aberto</h2>
           <p>
-            O G.O.U.L. é gratuito e open-source. Seu apoio via PIX financia infraestrutura, assinatura digital e o desenvolvimento contínuo do compilador e da biblioteca <code>Alib</code>.
+            O G.O.U.L. é gratuito e open-source (MIT). Seu apoio via PIX financia infraestrutura, assinatura digital e o desenvolvimento contínuo do compilador e da biblioteca <code>Alib</code>.
           </p>
           <div class="pix-row">
             <input id="pix-key" class="pix-input" type="text" value="gabrielrossipe@gmail.com" readonly aria-label="Chave PIX oficial" />
@@ -438,18 +440,16 @@
       </div>
     </section>
 
-    <!-- FOOTER / GITHUB + SIGNPATH -->
+    <!-- FOOTER -->
     <footer>
       <p>
         <strong>GitHub Oficial:</strong>
         <a href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">github.com/gearsbr/G.O.U.L</a> &bull;
-        <a href="https://github.com/gearsbr/G.O.U.L/releases" target="_blank" rel="noopener">Releases</a> &bull;
-        <a href="https://github.com/gearsbr/G.O.U.L/blob/main/SPEC_v1.0.md" target="_blank" rel="noopener">SPEC_v1.0.md</a>
+        <a href="https://github.com/gearsbr/G.O.U.L/releases" target="_blank" rel="noopener">Releases (v1.2.0)</a> &bull;
+        <a href="https://github.com/gearsbr/G.O.U.L/blob/main/SPEC.md" target="_blank" rel="noopener">SPEC.md</a> &bull;
+        <a href="/goul/">English Portal</a>
       </p>
-      <p>
-        Free code signing provided by <a href="https://signpath.io/" target="_blank" rel="noopener">SignPath.io</a>, certificate by <a href="https://signpath.org/" target="_blank" rel="noopener">SignPath Foundation</a>.
-      </p>
-      <p>&copy; 2026 Gabriel Rossi Pereira / GEARS. Corporation. Todos os direitos reservados.</p>
+      <p>&copy; 2026 Gabriel Rossi Pereira / GEARS. Corporation. Licenciado sob MIT.</p>
     </footer>
   </main>
 
